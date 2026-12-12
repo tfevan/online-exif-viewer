@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { APP_NAME, REPOSITORY_URL } from '@/config'
+import { APP_NAME } from '@/config'
 import { useTheme } from '@/composables/useTheme'
 
 const { isDark, toggleTheme } = useTheme()
@@ -18,22 +18,6 @@ const logoUrl = `${import.meta.env.BASE_URL}favicon.svg`
       </div>
 
       <div class="flex items-center gap-2">
-        <span
-          class="hidden items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700 sm:inline-flex dark:bg-emerald-950 dark:text-emerald-300"
-        >
-          <span class="size-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
-          100% private — nothing is uploaded
-        </span>
-
-        <a
-          :href="REPOSITORY_URL"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="rounded-lg px-3 py-1.5 text-sm font-medium text-slate-600 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-indigo-500 dark:text-slate-300 dark:hover:bg-slate-800"
-        >
-          GitHub
-        </a>
-
         <button
           type="button"
           class="rounded-lg p-2 text-slate-600 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-indigo-500 dark:text-slate-300 dark:hover:bg-slate-800"

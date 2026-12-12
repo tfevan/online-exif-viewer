@@ -1,11 +1,11 @@
 <script setup lang="ts">
+import AppFooter from '@/components/AppFooter.vue'
 import AppHeader from '@/components/AppHeader.vue'
 import DropZone from '@/components/DropZone.vue'
 import ExifResults from '@/components/ExifResults.vue'
 import ImagePreview from '@/components/ImagePreview.vue'
 import { useExifReader } from '@/composables/useExifReader'
 import { useImagePaste } from '@/composables/useImagePaste'
-import { AUTHOR_NAME } from '@/config'
 
 const {
   status,
@@ -88,10 +88,6 @@ useImagePaste(readFile)
       </template>
     </main>
 
-    <footer
-      class="border-t border-slate-200 py-6 text-center text-sm text-slate-500 dark:border-slate-800 dark:text-slate-400"
-    >
-      Built by {{ AUTHOR_NAME }} with Vue 3, TypeScript and Tailwind CSS
-    </footer>
+    <AppFooter />
   </div>
 </template>
