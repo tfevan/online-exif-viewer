@@ -3,16 +3,36 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
+  "description": "View image EXIF metadata instantly in your browser. Drag and drop, 100% client-side.",
+  "license": "MIT",
+  "author": "Talha Faisal",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tfevan/online-exif-viewer.git"
+  },
+  "keywords": [
+    "exif",
+    "metadata",
+    "image",
+    "vue",
+    "typescript",
+    "tailwindcss",
+    "vite"
+  ],
   "scripts": {
     "dev": "vite",
     "build": "run-p type-check \"build-only {@}\" --",
     "preview": "vite preview",
     "test:unit": "vitest",
+    "test": "vitest run",
+    "coverage": "vitest run --coverage",
     "build-only": "vite build",
     "type-check": "vue-tsc --build",
     "lint": "run-s \"lint:*\"",
     "lint:oxlint": "oxlint . --fix",
     "lint:eslint": "eslint . --fix --cache",
+    "check:lint": "oxlint . && eslint .",
+    "check:format": "prettier --check src/",
     "format": "prettier --write --experimental-cli src/"
   },
   "dependencies": {
@@ -25,6 +45,7 @@
     "@types/jsdom": "^30.0.0",
     "@types/node": "^26.6.11",
     "@vitejs/plugin-vue": "^6.1.1",
+    "@vitest/coverage-v8": "^5.1.2",
     "@vitest/eslint-plugin": "^1.6.28",
     "@vue/eslint-config-typescript": "^14.9.0",
     "@vue/test-utils": "^2.6.0",

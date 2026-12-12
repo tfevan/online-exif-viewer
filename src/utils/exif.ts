@@ -284,18 +284,21 @@ export function buildGoogleMapsUrl({ latitude, longitude }: GpsCoordinates): str
 }
 
 /**
- * Serialises parsed EXIF data to pretty printed JSON, making Dates and binary data safe.
+ * Serialises parsed EXIF data to pretty printed JSON, keeping Dates as local time and making binary data safe.
  */
 export function exifToJson(raw: RawExifData): string {
   return JSON.stringify(
     raw,
-    (_key, value: unknown) => {
-      if (value instanceof Date) {
-        return Number.isNaN(value.getTime()) ? null : formatDateTime(value)
+    function (this: Record<string, unknown>, key: string, value: unknown) {
+      // JSON.stringify calls Date#toJSON before the replacer, so read the original value from the holder.
+      const original = this[key]
+
+      if (original instanceof Date) {
+        return Number.isNaN(original.getTime()) ? null : formatDateTime(original)
       }
 
-      if (value instanceof Uint8Array) {
-        return `[binary ${value.byteLength} bytes]`
+      if (original instanceof Uint8Array) {
+        return `[binary ${original.byteLength} bytes]`
       }
 
       return value

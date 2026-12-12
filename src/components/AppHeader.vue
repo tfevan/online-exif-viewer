@@ -3,6 +3,8 @@ import { APP_NAME, REPOSITORY_URL } from '@/config'
 import { useTheme } from '@/composables/useTheme'
 
 const { isDark, toggleTheme } = useTheme()
+
+const logoUrl = `${import.meta.env.BASE_URL}favicon.svg`
 </script>
 
 <template>
@@ -11,7 +13,7 @@ const { isDark, toggleTheme } = useTheme()
   >
     <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
       <div class="flex items-center gap-3">
-        <img src="/favicon.svg" alt="" class="size-8" width="32" height="32" />
+        <img :src="logoUrl" alt="" class="size-8" width="32" height="32" />
         <span class="text-lg font-semibold tracking-tight">{{ APP_NAME }}</span>
       </div>
 
