@@ -20,7 +20,7 @@ const logoUrl = `${import.meta.env.BASE_URL}favicon.svg`
       <div class="flex items-center gap-2">
         <button
           type="button"
-          class="rounded-lg p-2 text-slate-600 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-indigo-500 dark:text-slate-300 dark:hover:bg-slate-800"
+          class="cursor-pointer rounded-lg p-2 text-slate-600 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-indigo-500 dark:text-slate-300 dark:hover:bg-slate-800"
           :aria-label="isDark ? 'Switch to light mode' : 'Switch to dark mode'"
           :aria-pressed="isDark"
           @click="toggleTheme"

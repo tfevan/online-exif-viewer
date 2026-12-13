@@ -26,7 +26,7 @@ describe('App', () => {
     const wrapper = mount(App)
 
     expect(wrapper.text()).toContain('Drag & drop an image here')
-    expect(wrapper.text()).toContain('nothing is uploaded')
+    expect(wrapper.text()).toContain('100% private')
   })
 
   it('shows metadata after a file is selected', async () => {
