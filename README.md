@@ -12,6 +12,7 @@ Drop an image and instantly see its EXIF metadata: camera, lens, exposure settin
 
 - **Drag & drop anywhere on the page**, or click to browse, or paste an image with `Ctrl+V`
 - **Readable, grouped metadata**: Camera, Lens, Exposure, Date & Time, Image, Location and Other Tags
+- **Remove metadata** from JPEG and PNG images and download a clean copy, without re-compressing the picture
 - **Human-friendly values**: `1/250 s`, `f/2.8`, `ISO 400`, `-0.7 EV`, `35 mm`
 - **GPS support** with decimal coordinates and links to OpenStreetMap and Google Maps
 - **Search** tags by name or value

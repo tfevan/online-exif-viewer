@@ -1,11 +1,14 @@
-// @vitest-environment jsdom
 import { flushPromises, mount } from '@vue/test-utils'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import App from '@/App.vue'
+import { buildJpeg } from '@/utils/__tests__/fixtures'
 
 const parseMock = vi.hoisted(() => vi.fn<(file: File, options?: unknown) => Promise<unknown>>())
 
+const downloadMock = vi.hoisted(() => vi.fn<(blob: Blob, fileName: string) => void>())
+
 vi.mock('exifr', () => ({ default: { parse: parseMock } }))
+vi.mock('@/utils/download', () => ({ downloadBlob: downloadMock }))
 
 async function selectFile(wrapper: ReturnType<typeof mount>, file: File): Promise<void> {
   const input = wrapper.get('input[type="file"]')
@@ -18,6 +21,7 @@ async function selectFile(wrapper: ReturnType<typeof mount>, file: File): Promis
 describe('App', () => {
   beforeEach(() => {
     parseMock.mockReset()
+    downloadMock.mockReset()
     URL.createObjectURL = vi.fn<(object: Blob | MediaSource) => string>(() => 'blob:preview')
     URL.revokeObjectURL = vi.fn<(url: string) => void>()
   })
@@ -73,8 +77,34 @@ describe('App', () => {
     const wrapper = mount(App)
 
     await selectFile(wrapper, new File(['x'], 'photo.jpg', { type: 'image/jpeg' }))
-    await wrapper.get('button:not([aria-label])').trigger('click')
+    await wrapper.get('[data-testid="choose-another"]').trigger('click')
 
     expect(wrapper.text()).toContain('Drag & drop an image here')
+  })
+
+  it('removes metadata and downloads a clean copy of a JPEG', async () => {
+    parseMock.mockResolvedValue({ Make: 'Canon' })
+    const wrapper = mount(App)
+
+    await selectFile(
+      wrapper,
+      new File([buildJpeg() as BlobPart], 'photo.jpg', { type: 'image/jpeg' }),
+    )
+    await wrapper.get('[data-testid="remove-metadata"]').trigger('click')
+    await flushPromises()
+
+    expect(downloadMock).toHaveBeenCalledTimes(1)
+    expect(downloadMock.mock.calls[0]?.[1]).toBe('photo-clean.jpg')
+    expect(wrapper.text()).toContain('Downloaded photo-clean.jpg')
+  })
+
+  it('does not offer metadata removal for unsupported formats', async () => {
+    parseMock.mockResolvedValue({ Make: 'Canon' })
+    const wrapper = mount(App)
+
+    await selectFile(wrapper, new File(['x'], 'scan.tiff', { type: 'image/tiff' }))
+
+    expect(wrapper.find('[data-testid="remove-metadata"]').exists()).toBe(false)
+    expect(wrapper.text()).toContain('JPEG and PNG images only')
   })
 })

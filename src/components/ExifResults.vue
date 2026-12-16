@@ -4,6 +4,7 @@ import ExifGroupCard from '@/components/ExifGroupCard.vue'
 import type { ExifGroup, GpsCoordinates, RawExifData } from '@/types/exif'
 import { buildGoogleMapsUrl, buildOpenStreetMapUrl, exifToJson } from '@/utils/exif'
 import { formatCoordinate } from '@/utils/format'
+import { downloadBlob } from '@/utils/download'
 
 const props = defineProps<{
   groups: ExifGroup[]
@@ -52,14 +53,9 @@ async function copyJson(): Promise<void> {
 
 function downloadJson(): void {
   const blob = new Blob([exifToJson(props.raw)], { type: 'application/json' })
-  const url = URL.createObjectURL(blob)
-  const link = document.createElement('a')
   const baseName = props.fileName.replace(/\.[^.]+$/, '') || 'image'
 
-  link.href = url
-  link.download = `${baseName}-exif.json`
-  link.click()
-  URL.revokeObjectURL(url)
+  downloadBlob(blob, `${baseName}-exif.json`)
 }
 
 onBeforeUnmount(() => clearTimeout(copiedTimer))

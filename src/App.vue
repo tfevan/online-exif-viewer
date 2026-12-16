@@ -4,12 +4,14 @@ import AppHeader from '@/components/AppHeader.vue'
 import DropZone from '@/components/DropZone.vue'
 import ExifResults from '@/components/ExifResults.vue'
 import ImagePreview from '@/components/ImagePreview.vue'
+import RemoveMetadata from '@/components/RemoveMetadata.vue'
 import { useExifReader } from '@/composables/useExifReader'
 import { useImagePaste } from '@/composables/useImagePaste'
 
 const {
   status,
   errorMessage,
+  file,
   fileInfo,
   rawExif,
   previewUrl,
@@ -38,11 +40,23 @@ useImagePaste(readFile)
 
       <template v-if="fileInfo">
         <div class="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-          <div class="lg:sticky lg:top-6 lg:self-start">
-            <ImagePreview :url="previewUrl" :info="fileInfo" @reset="reset" />
+          <div class="space-y-4 lg:sticky lg:top-6 lg:self-start">
+            <ImagePreview :url="previewUrl" :info="fileInfo" />
+            <RemoveMetadata v-if="file && status === 'success'" :file="file" />
           </div>
 
-          <div>
+          <div class="space-y-4">
+            <div class="flex justify-end">
+              <button
+                type="button"
+                data-testid="choose-another"
+                class="cursor-pointer rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-indigo-500 dark:border-slate-700 dark:bg-slate-900 dark:hover:bg-slate-800"
+                @click="reset"
+              >
+                Choose another image
+              </button>
+            </div>
+
             <p
               v-if="status === 'loading'"
               class="rounded-2xl border border-slate-200 bg-white p-6 text-center text-sm text-slate-500 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400"

@@ -30,6 +30,7 @@ const PARSE_OPTIONS = {
 export function useExifReader() {
   const status = ref<ExifReaderStatus>('idle')
   const errorMessage = ref<string | null>(null)
+  const file = shallowRef<File | null>(null)
   const fileInfo = shallowRef<ImageFileInfo | null>(null)
   const rawExif = shallowRef<RawExifData | null>(null)
   const previewUrl = ref<string | null>(null)
@@ -55,6 +56,7 @@ export function useExifReader() {
     revokePreview()
     status.value = 'idle'
     errorMessage.value = null
+    file.value = null
     fileInfo.value = null
     rawExif.value = null
   }
@@ -62,14 +64,15 @@ export function useExifReader() {
   /**
    * Validates and parses a file, ignoring results of superseded requests.
    */
-  async function readFile(file: File): Promise<void> {
+  async function readFile(selectedFile: File): Promise<void> {
     const requestId = ++activeRequestId
-    const validationError = validateImageFile(file)
+    const validationError = validateImageFile(selectedFile)
 
     revokePreview()
     rawExif.value = null
 
     if (validationError) {
+      file.value = null
       fileInfo.value = null
       errorMessage.value = validationError
       status.value = 'error'
@@ -77,18 +80,19 @@ export function useExifReader() {
       return
     }
 
+    file.value = selectedFile
     fileInfo.value = {
-      name: file.name,
-      type: file.type,
-      size: file.size,
-      lastModified: file.lastModified,
+      name: selectedFile.name,
+      type: selectedFile.type,
+      size: selectedFile.size,
+      lastModified: selectedFile.lastModified,
     }
-    previewUrl.value = URL.createObjectURL(file)
+    previewUrl.value = URL.createObjectURL(selectedFile)
     errorMessage.value = null
     status.value = 'loading'
 
     try {
-      const parsed = (await exifr.parse(file, PARSE_OPTIONS)) as RawExifData | undefined
+      const parsed = (await exifr.parse(selectedFile, PARSE_OPTIONS)) as RawExifData | undefined
 
       if (requestId !== activeRequestId) {
         return
@@ -111,6 +115,7 @@ export function useExifReader() {
   return {
     status,
     errorMessage,
+    file,
     fileInfo,
     rawExif,
     previewUrl,
