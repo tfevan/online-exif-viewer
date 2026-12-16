@@ -66,6 +66,10 @@ const year = new Date().getFullYear()
           metadata you see, including any GPS location, is shown only on your own screen.
         </p>
         <p>
+          Copying or downloading the JSON, and removing metadata from an image, also happen locally
+          on your device.
+        </p>
+        <p>
           If a photo contains a location, the OpenStreetMap and Google Maps links open those sites
           in a new tab only when you click them, and they will then receive those coordinates.
           Copying or downloading the JSON happens locally on your device.

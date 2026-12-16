@@ -8,8 +8,6 @@ const props = defineProps<{
   info: ImageFileInfo
 }>()
 
-defineEmits<{ reset: [] }>()
-
 const previewFailed = ref(false)
 
 watch(
@@ -46,14 +44,6 @@ watch(
           {{ info.type || 'Unknown type' }} · {{ formatBytes(info.size) }}
         </p>
       </div>
-
-      <button
-        type="button"
-        class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-indigo-500 dark:border-slate-700 dark:hover:bg-slate-800"
-        @click="$emit('reset')"
-      >
-        Choose another image
-      </button>
     </div>
   </section>
 </template>

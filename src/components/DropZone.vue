@@ -30,7 +30,7 @@ function handleFileChange(event: Event): void {
   <div>
     <button
       type="button"
-      class="flex w-full flex-col items-center justify-center gap-4 rounded-2xl border-2 border-dashed px-6 py-16 text-center transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 sm:py-24"
+      class="flex w-full cursor-pointer flex-col items-center justify-center gap-4 rounded-2xl border-2 border-dashed px-6 py-16 text-center transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 sm:py-24"
       :class="
         isDragging
           ? 'border-indigo-500 bg-indigo-50 dark:bg-indigo-950/40'
