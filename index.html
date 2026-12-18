@@ -2,14 +2,62 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0f172a" />
-    <title>EXIF Viewer - View image metadata privately in your browser</title>
+    <title>Online EXIF Viewer – View &amp; Remove Image Metadata Privately</title>
     <meta
       name="description"
-      content="Drag and drop an image to instantly view its EXIF metadata. 100% client-side, nothing is uploaded."
+      content="Free online EXIF viewer. Drag and drop a photo to see camera settings, date, GPS location and more, or remove metadata from JPEG and PNG images. 100% private: nothing is uploaded."
     />
+    <meta
+      name="keywords"
+      content="exif viewer, online exif viewer, exif data, image metadata viewer, exif remover, remove exif data, photo metadata, gps location viewer"
+    />
+    <meta name="author" content="Talha Faisal" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="%VITE_SITE_URL%/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="EXIF Viewer" />
+    <meta property="og:title" content="Online EXIF Viewer - View &amp; Remove Image Metadata" />
+    <meta
+      property="og:description"
+      content="Drop a photo to instantly see its EXIF data, or strip metadata from JPEG and PNG files. Everything runs in your browser."
+    />
+    <meta property="og:url" content="%VITE_SITE_URL%/" />
+    <meta property="og:image" content="%VITE_SITE_URL%/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="EXIF Viewer - drag and drop an image to see its metadata"
+    />
+    <meta property="og:locale" content="en_US" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Online EXIF Viewer – View &amp; Remove Image Metadata" />
+    <meta
+      name="twitter:description"
+      content="Drop a photo to instantly see its EXIF data, or strip metadata from JPEG and PNG files. Everything runs in your browser."
+    />
+    <meta name="twitter:image" content="%VITE_SITE_URL%/og-image.png" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "EXIF Viewer",
+        "url": "%VITE_SITE_URL%/",
+        "description": "Free online tool to view EXIF metadata of images and remove metadata from JPEG and PNG files. Runs entirely in the browser.",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "author": { "@type": "Person", "name": "Talha Faisal", "url": "https://talhaf.com" }
+      }
+    </script>
+
     <script>
       // Apply the saved theme before first paint to avoid a light/dark flash.
       ;(function () {
@@ -24,7 +72,25 @@
     </script>
   </head>
   <body>
-    <div id="app"></div>
+    <div id="app">
+      <!-- Replaced when the app mounts; gives crawlers and no-JS visitors real content. -->
+      <main
+        style="
+          max-width: 40rem;
+          margin: 3rem auto;
+          padding: 0 1rem;
+          font-family: system-ui, sans-serif;
+        "
+      >
+        <h1>Online EXIF Viewer</h1>
+        <p>
+          View the EXIF metadata of any photo - camera model, lens, exposure, date taken and GPS
+          location - or remove metadata from JPEG and PNG images. Everything runs in your browser,
+          so your images are never uploaded.
+        </p>
+        <noscript><p>Please enable JavaScript to use this tool.</p></noscript>
+      </main>
+    </div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
